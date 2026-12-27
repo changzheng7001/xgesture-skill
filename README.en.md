@@ -41,19 +41,14 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 
 | Trap | Symptom | Resolution |
 |---|---|---|
-| Cloud cannot reach `127.0.0.1` | connection refused from the server | loopback-only service; dispatch on the device |
-| Host validation | `403` with an empty body via tunnel or LAN IP | reverse proxy rewriting `Host`/`Origin` to `127.0.0.1:<port>` |
-| Port and token drift | new port/token on every restart; stale token returns `401` | observed ports: 39113 → 32877 → 46229 → 18765 |
-| Tunnels unstable | cloudflared 429 / TLS EOF, bore.pub timeout, tmole allows one anonymous tunnel | dropped tunnels, back to loopback |
-| Intermittent drops | empty bodies / `000` mid-run, retry succeeds | pace calls 2–3 s apart and retry empties |
 | Whole transaction aborts | `Conflicting setting: <key>. Check linked sides…` | sides are mirrored and actions can't be bound twice — submit one key at a time |
 | `dispatched:true` ≠ applied | every receipt green, UI unchanged | treat it as "handed over", verify visually or after reload |
-| Writes do not survive restart | theme, pointer size, ring count, launcher grid, some bindings reverted | re-read after every restart |
 | Overlay keeps stale state | hint style / colours "do nothing" | force-stop and reopen the app |
 | Vocabulary traps | 触钮 = edge, 闪念/收藏 = sidebar stash, 悬浮球 = floatBall | wrong mapping rewrites the wrong subsystem |
 | Pointer colour seemed ignored | `edgeVisualColorArgb` changed, nothing visible | the visible one is `fillColorArgb`, default 10 % alpha |
 | No hint colour key | 355 keys, none for the hint colour | hint colour follows the theme; only 4 styles selectable |
-| Missing permissions | 8 actions return explicit Chinese reasons | see below |
+
+**Bottom line**: the MCP surface does not cover the app. The goal should be that most of what you can do by hand is reachable through MCP — right now the gap is obvious.
 
 ## Not covered yet
 
