@@ -109,6 +109,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **`configure` 的部件名必须和 key 的归属完全一致**。`request` 写「把触钮主题配色改成鲜艳」+ `theme.palette` 会报「目标不匹配 …… 当前选择了「交互与外观」」，改写设置页名字又会被判成两个目标，最省事是去掉部件名，只写「改主题配色」。同理 `guide` 是按 App 的词条匹配，查「颜色」返回 0 条，空查询能列分组。
 
 - **`location` 元数据会截断或写错**。`edge.wave.*` 报「首页 › 波浪」，真实路径是「首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪」，App 自带搜索也一样错显。`location` 只当线索，菜单以 App 为准。
+- **`edit_panel` 能删掉它加不回来的项**。`remove` 对 `com.slideindex.app.mcp` 有效，但 `add` / `set` 同一包名会报 `Use a launchable app from xgesture_list_apps`——MCP 的白名单比 App 自己的选择器窄，删掉就回不来。
 
 ## 8. 没覆盖到的（476 项这一版实测）
 

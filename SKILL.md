@@ -109,6 +109,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **`configure` needs the component name to match the key's owner, exactly.** `request: "把触钮主题配色改成鲜艳"` with `theme.palette` fails with `目标不匹配 … 当前选择了「交互与外观」`, and naming the settings section instead parses as two targets. Drop the component and say `改主题配色`. In the same vein, `guide` matches on app vocabulary: `颜色` returns nothing, an empty query lists the groups.
 
 - **`location` metadata can be truncated or wrong.** `edge.wave.*` reports `首页 › 波浪`, while the real path is `首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪`; the app's own search shows the same wrong path. Use `location` as a hint and confirm the menu in the app.
+- **`edit_panel` can remove items it cannot add.** `remove` works on `com.slideindex.app.mcp`, but `add` / `set` with that package fail with `Use a launchable app from xgesture_list_apps` — the MCP allow-list is narrower than the app's own picker. Removing such an item is irreversible from MCP.
 
 ## 8. Not covered (gaps left in the 476-key build)
 

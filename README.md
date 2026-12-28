@@ -51,6 +51,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 | `configure` 的部件名对不上就报错 | `request` 写「把触钮主题配色改成鲜艳」→「目标不匹配：请求涉及 触钮，当前选择了 交互与外观」；改写「把交互与外观里的主题配色改成鲜艳」又判成两个目标 | 部件的 target 必须和 key 的归属完全一致，最省事是去掉部件名，只写「改主题配色」 |
 | `guide` 查泛词没结果 | 查「颜色」返回 count 0 | 用空查询看分组目录，或用 App 里的部件原名 |
 | MCP 报的设置位置不准 | `edge.wave.*` 的 `location` 只写「首页 › 波浪」，App 内置搜索也这么错显 | 实际在「首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪」；`location` 字段别当权威，按 App 里的真实菜单记 |
+| `edit_panel` 能删不能加 | `remove` 成功删掉面板里的 `com.slideindex.app.mcp`，但 `add` / `set` 同一包名都报 “Use a launchable app from `xgesture_list_apps`” | App 内手动能加，MCP 的可启动白名单更窄；一旦删了 MCP 加不回来，别拿这类项试删除 |
 
 **总结**：MCP 对 App 的功能覆盖不够。目标应该是手动能实现的操作，绝大部分都能通过 MCP 完成，而现在差距明显。
 

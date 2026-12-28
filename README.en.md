@@ -51,6 +51,7 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 | `configure` rejects a mismatched component name | `request` = "change the touch-button theme colour" → "目标不匹配：请求涉及 触钮，当前选择了 交互与外观"; naming the settings section instead is parsed as two targets | the component in `request` must match the key's owner exactly — simplest is to drop the component and just say "改主题配色" |
 | `guide` returns nothing for vague words | query "颜色" gives count 0 | use an empty query to list groups, or the component name shown in the app |
 | Reported locations can be wrong | `edge.wave.*` reports `location: 首页 › 波浪`, and the app's own search shows the same truncated path | the real path is 首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪 — treat `location` as a hint, not ground truth |
+| `edit_panel` removes but cannot re-add | `remove` deleted `com.slideindex.app.mcp` from the panel, yet `add` / `set` on the same package fail with "Use a launchable app from `xgesture_list_apps`" | the app allows it by hand, the MCP allow-list is narrower — never test `remove` on such an item, it cannot be restored from MCP |
 
 **Bottom line**: the MCP surface does not cover the app. The goal should be that most of what you can do by hand is reachable through MCP — right now the gap is obvious.
 
