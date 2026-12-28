@@ -53,13 +53,24 @@ curl -s -m 5 -o /dev/null -w '%{http_code}' \
 
 | Tool | Purpose |
 |---|---|
-| `xgesture_status` | version, accessibility connection, this session's grants (`allowWrite`, `allowActions`) |
-| `xgesture_list_setting_groups` | setting groups with counts (edge 130, floatBall 48, pointer 37, corner 22, …) |
-| `xgesture_settings_schema` | JSON schema: type, ranges and enums for every key |
+| `xgesture_status` | version, accessibility connection, session grants (`allowWrite`, `allowActions`, `allowApps`) |
+| `xgesture_list_setting_groups` | setting groups with counts (edge 161, floatBall 50, pointer 76, corner 22, …) |
+| `xgesture_settings_schema` | JSON schema: type, ranges and enums for all 476 keys |
 | `xgesture_get_settings` | read current values (pass `keys` to filter) |
 | `xgesture_update_settings` | patch `{changes:{key:value}}`; bindings take an action id, `NONE` clears |
-| `xgesture_list_actions` | 48 action ids with localized labels, availability and the missing-permission reason |
+| `xgesture_list_actions` | 48 action ids with labels, availability and the missing-permission reason |
 | `xgesture_run_action` | fire one action (`{"action":"HOME"}`) |
+| `xgesture_list_apps` | search installed apps → `packageName` + label |
+| `xgesture_launch_app` | launch an app by `packageName` |
+| `xgesture_get_panel` | list panels, or dump one panel's items (omit `panel` to discover ids) |
+| `xgesture_edit_panel` | `add` / `set` / `move` / `remove` / `grid` items by `packageName` or `action` |
+| `xgesture_panel_state` | which panels are currently visible |
+| `xgesture_close_sidebar` | close the sidebar |
+| `xgesture_pointer_preset` | apply a pointer preset (COMPACT / HIGH_CONTRAST / PRESENTATION) |
+| `xgesture_change_history` | list recent settings changes |
+| `xgesture_undo` | undo a change by `id` |
+| `xgesture_refresh_overlays` | ask the app to re-apply settings (does not really refresh — see pitfalls) |
+| `xgesture_open_permission_settings` | open a permission page (DND / USAGE / CAMERA / BRIGHTNESS) |
 
 Client usage:
 
@@ -93,17 +104,15 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **No app-launch action.** `LAUNCH_APP:com.foo` / `OPEN_APP:com.foo` are rejected with `Unsupported action for <key>`.
 - **Panel contents are private.** Which apps sit inside the ring / honeycomb / quick launcher / sidebar is not exposed — only counts and capacities (`quickLauncher.rows|columns`, `dragDropFlow.ring*Capacity`).
 
-## 8. Not covered (gaps found in 1.99.7)
+## 8. Not covered (gaps left in the 476-key build)
 
-- Adding or reordering items inside launchers, the sidebar tabs, the search panel or the widget panel.
-- Binding "open app X" to a gesture.
-- Screenshot / long-screenshot actions (use the system screenshot ability instead).
-- Animation style or speed (only on/off for shake and screen-off; ripple/trail durations are the only timing knobs).
-- A sidebar animation type (only blur mode, width/height mode, default tab).
-- Floating-pointer style/type presets (only size, thickness, colours, timings).
-- Granting the missing permissions: notification/DND access (ringer modes, timed DND, `ADJUST_VOLUME`), camera (`FLASHLIGHT`), usage access (`APP_CAROUSEL_SWITCHER`).
-- Reloading the app after a write, and any change history / rollback.
-- Reading the currently open panel or verifying an action's visible effect.
+- Screenshot / long-screenshot actions — `SCREENSHOT`, `LONG_SCREENSHOT` return `Unsupported action ID`.
+- Overlay refresh: the tool exists and reports `applied:true`, yet toggles and hint styles still need an app restart.
+- No global switch: only seven per-module booleans (`edge.leftEnabled`, `edge.rightEnabled`, `floatBall.enabled`, `shake.enabled`, `backTap.enabled`, `faceDown.enabled`, `corner.enabled`).
+- Permissions can be opened (`open_permission_settings`) but not granted.
+- No generic way to verify an action's visible effect; `panel_state` only covers panels.
+
+Closed in this build: panel item editing (`get_panel` / `edit_panel`), `LAUNCH_APP:<package>` bindings, pointer presets, `sidebar.animation` / `sidebar.durationMs`, screen-off animation style/duration, `honeycomb.animationSpeed`, `change_history` / `undo`, `panel_state`.
 
 ## 9. Version notes
 

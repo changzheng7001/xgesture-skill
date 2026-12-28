@@ -53,13 +53,24 @@ curl -s -m 5 -o /dev/null -w '%{http_code}' \
 
 | 工具 | 作用 |
 |---|---|
-| `xgesture_status` | 版本、无障碍连接、本次会话授权（`allowWrite`、`allowActions`） |
-| `xgesture_list_setting_groups` | 设置分组与项数（edge 130、floatBall 48、pointer 37、corner 22 …） |
-| `xgesture_settings_schema` | 每个键的类型、范围、枚举 |
+| `xgesture_status` | 版本、无障碍连接、本次会话授权（`allowWrite`、`allowActions`、`allowApps`） |
+| `xgesture_list_setting_groups` | 设置分组与项数（edge 161、floatBall 50、pointer 76、corner 22 …） |
+| `xgesture_settings_schema` | 476 个键的类型、范围、枚举 |
 | `xgesture_get_settings` | 读当前值（可传 `keys` 过滤） |
 | `xgesture_update_settings` | 批量改 `{changes:{键:值}}`；绑定项填动作 ID，`NONE` 清除 |
 | `xgesture_list_actions` | 48 个动作的 ID、中文名、是否可用、缺哪个权限 |
 | `xgesture_run_action` | 执行一个动作（`{"action":"HOME"}`） |
+| `xgesture_list_apps` | 搜已装应用 → 包名 + 名称 |
+| `xgesture_launch_app` | 按 `packageName` 启动应用 |
+| `xgesture_get_panel` | 列面板，或读某个面板的条目（不传 `panel` 可发现 ID） |
+| `xgesture_edit_panel` | 面板内 `add` / `set` / `move` / `remove` / `grid`，按 `packageName` 或 `action` |
+| `xgesture_panel_state` | 当前哪些面板可见 |
+| `xgesture_close_sidebar` | 关闭侧边栏 |
+| `xgesture_pointer_preset` | 套用指针预设（COMPACT / HIGH_CONTRAST / PRESENTATION） |
+| `xgesture_change_history` | 最近的设置变更记录 |
+| `xgesture_undo` | 按 `id` 撤销一次变更 |
+| `xgesture_refresh_overlays` | 请求重新应用设置（实际不刷新，见坑位） |
+| `xgesture_open_permission_settings` | 打开权限页（DND / USAGE / CAMERA / BRIGHTNESS） |
 
 客户端用法：
 
@@ -93,17 +104,15 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **没有"打开应用"动作**。`LAUNCH_APP:com.foo` / `OPEN_APP:com.foo` 一律 `Unsupported action for <key>`。
 - **面板内容是私有数据**。圆环/蜂窝/快速启动器/侧边栏里放了哪些应用读不到，只有容量和行列（`quickLauncher.rows|columns`、`dragDropFlow.ring*Capacity`）。
 
-## 8. 没覆盖到的（1.99.7 实测）
+## 8. 没覆盖到的（476 项这一版实测）
 
-- 往启动器、侧边栏标签页、搜索面板、组件面板里增删或排序条目。
-- 把手势绑成"打开某个 App"。
-- 截屏 / 长截屏动作（改用系统截屏能力）。
-- 动画风格或速度（摇一摇、熄屏只有开关；涟漪/拖尾时长是唯一的时间参数）。
-- 侧边栏动画类型（只有模糊模式、宽高模式、默认标签页）。
-- 悬浮指针的样式/类型预设（只有尺寸、粗细、颜色、时长）。
-- 补权限：通知/勿扰访问（声音模式、定时勿扰、`ADJUST_VOLUME`）、相机（`FLASHLIGHT`）、使用情况访问（`APP_CAROUSEL_SWITCHER`）。
-- 写入后重载 App，以及任何变更历史 / 回滚。
-- 读取当前打开的面板，或校验动作的可见效果。
+- 截屏 / 长截屏动作：`SCREENSHOT`、`LONG_SCREENSHOT` 都是 `Unsupported action ID`。
+- 刷新浮层：工具存在且返回 `applied:true`，但开关、提示样式仍要重开 App 才生效。
+- 没有全局开关：只有 7 个模块级布尔（`edge.leftEnabled`、`edge.rightEnabled`、`floatBall.enabled`、`shake.enabled`、`backTap.enabled`、`faceDown.enabled`、`corner.enabled`）。
+- 权限只能跳转（`open_permission_settings`），不能代授。
+- 没有通用的"动作可见效果"校验，`panel_state` 只管面板。
+
+这一版补上的：面板条目编辑（`get_panel` / `edit_panel`）、`LAUNCH_APP:<包名>` 绑定、指针预设、侧边栏动画（`sidebar.animation` / `sidebar.durationMs`）、熄屏动画样式与时长、`honeycomb.animationSpeed`、`change_history` / `undo`、`panel_state`。
 
 ## 9. 版本备注
 
