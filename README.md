@@ -47,7 +47,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 | 叫法容易映射错 | 「触钮」＝edge、「闪念/收藏」＝侧边栏 stash、「悬浮球」＝floatBall | 映射错会改错子系统 |
 | 指针颜色以为改了没变 | `edgeVisualColorArgb` 改了没视觉变化 | 真正显形的是 `fillColorArgb`，默认 10% 透明度 |
 | 边缘提示找不到颜色项 | 355 项里没有 hint 的颜色键 | 提示色跟主题走，只有 4 种样式可选 |
-| 开关只对悬浮球即时生效 | 关了 `edge`/`corner` 等开关，边缘照样能滑；把 `edge.*.defaultWidthDp` 设 0 也没反应 | 只有 `floatBall.enabled` 立刻生效；`defaultWidthDp` 只是"默认宽度模板"不是运行时触发区，其余模块开关都要重开 App，而 MCP 没有重载 App 的能力 |
+| 开关不是全都即时生效 | 关了 `edge` 开关边缘照样能滑；把 `edge.*.defaultWidthDp` 设 0 也没反应 | 实测 `floatBall.enabled` 和 `corner.enabled`（边角轮盘）改完立刻生效，`edge`、`shake`、`backTap`、`faceDown` 这类要重开 App；`defaultWidthDp` 只是"默认宽度模板"不是运行时触发区；MCP 也没有重载接口 |
 
 **总结**：MCP 对 App 的功能覆盖不够。目标应该是手动能实现的操作，绝大部分都能通过 MCP 完成，而现在差距明显。
 
