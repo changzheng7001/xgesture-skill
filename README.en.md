@@ -52,17 +52,17 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 
 ## Not covered yet
 
-- Items **inside** launchers, sidebar tabs, search panel, widget panel (MCP exposes counts only).
-- Binding "open app X" to a gesture (no `LAUNCH_APP` action; package-bearing ids are rejected).
-- Screenshot / long-screenshot actions (use the system screenshot ability).
-- Animation style or speed (shake and screen-off are on/off; ripple/trail durations are the only timing knobs).
-- Sidebar animation type (only blur mode, width/height mode, default tab).
-- Floating-pointer style presets (only size, thickness, colours, timings).
-- Granting permissions: notification/DND access, camera, usage access.
-- Reloading the app after a write, change history, rollback.
-- Reading the currently open panel, or verifying an action's visible effect.
+The new build (476 keys / 18 tools) closed most of the previous gaps. What is still missing:
 
-48 actions measured: **40 work**, 8 blocked by the three permission groups above.
+- Screenshot / long-screenshot actions — `SCREENSHOT` and `LONG_SCREENSHOT` both return `Unsupported action ID`; use the system screenshot ability.
+- Refreshing overlays does not actually work — `refresh_overlays` returns `applied:true` but toggles and hint styles still need a manual app restart.
+- No global on/off — 476 keys hold only seven per-module switches (edge left/right, floatBall, shake, backTap, faceDown, corner); there is no "disable everything".
+- Permissions can be opened, not granted — `open_permission_settings` jumps to DND / USAGE / CAMERA / BRIGHTNESS, the tap is still manual.
+- An action's visible effect cannot be verified; `panel_state` only reports whether a panel is showing.
+
+Closed since the previous list: panel item editing and ordering (`get_panel` / `edit_panel` — Clash Plus was added to `quickLauncher:0`), binding "open app X" (`LAUNCH_APP:<package>`), pointer presets (COMPACT / HIGH_CONTRAST / PRESENTATION), sidebar animation and duration (SPRING / SLIDE / INSTANT, 80–800 ms), screen-off animation style and duration, honeycomb animation speed, change history and undo (`change_history` / `undo`), reading the current panel (`panel_state` / `get_panel`).
+
+48 actions measured: **40 work**, 8 need the permission groups above.
 
 ## Files
 

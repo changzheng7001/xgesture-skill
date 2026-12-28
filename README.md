@@ -52,17 +52,17 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 ## 还没覆盖的功能
 
-- 启动器、侧边栏标签页、搜索面板、组件面板里的**具体条目**（放哪些 App、怎么排序）——MCP 只给容量和行列。
-- 把「打开某个 App」绑到手势（没有 `LAUNCH_APP` 这类动作，带包名写法直接被拒）。
-- 截屏 / 长截屏动作（只能走系统截屏能力）。
-- 动画风格与速度（摇一摇、熄屏只有开关；涟漪/拖尾时长是唯一的时间参数）。
-- 侧边栏动画类型（只有模糊模式、宽高模式、默认标签页）。
-- 悬浮指针的样式/类型预设（只有尺寸、粗细、颜色、时长）。
-- 权限授权本身：通知/勿扰访问（声音模式、响铃、振动、静音、定时勿扰、滑块调音量）、相机（手电筒）、使用情况访问（应用切换器）。
-- 写入后重载 App、变更历史与回滚。
-- 读取当前打开的面板、校验动作的可见效果。
+新版（476 项设置 / 18 个工具）把上一版缺的补了大半，剩下这些还是空的：
 
-48 个动作实测：**40 个可用**，8 个卡权限（上面那三类权限）。
+- 截屏 / 长截屏动作——实测 `SCREENSHOT`、`LONG_SCREENSHOT` 都返回 `Unsupported action ID`，只能走系统截屏。
+- 刷新浮层实测无效——`refresh_overlays` 返回 `applied:true`，但开关、提示样式这些改完仍要手动重开 App 才生效。
+- 没有全局总开关——476 项里只有 7 个模块级开关（edge 左右、floatBall、shake、backTap、faceDown、corner），关不掉"全部手势"。
+- 权限只能跳转不能代授——`open_permission_settings` 能打开 DND / USAGE / CAMERA / BRIGHTNESS 页，授予还得人点。
+- 动作的可见效果没法自动校验，`panel_state` 只给面板是否可见。
+
+已经补上的（上一版列过、现在可以划掉了）：面板里增删与排序条目（`get_panel` / `edit_panel`，实测把 Clash Plus 加进 `quickLauncher:0`）、把"打开某 App"绑手势（`LAUNCH_APP:<包名>`）、指针预设（COMPACT / HIGH_CONTRAST / PRESENTATION）、侧边栏动画与时长（SPRING / SLIDE / INSTANT，80–800ms）、熄屏动画样式与时长、蜂窝动画速度、变更历史与撤销（`change_history` / `undo`）、读取当前面板（`panel_state` / `get_panel`）。
+
+48 个动作实测：**40 个可用**，8 个卡权限。
 
 ## 文件
 
