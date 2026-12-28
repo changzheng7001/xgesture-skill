@@ -117,6 +117,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - 没有全局开关：只有 7 个模块级布尔（`edge.leftEnabled`、`edge.rightEnabled`、`floatBall.enabled`、`shake.enabled`、`backTap.enabled`、`faceDown.enabled`、`corner.enabled`）。
 - 权限只能跳转（`open_permission_settings`），不能代授。
 - 没有通用的"动作可见效果"校验，`panel_state` 只管面板。
+- App 内部页面无法直达：`LAUNCH_APP:<包名>` 只能启动 App，没有 `scheme://` / intent 跳转，扫一扫、详情页这类二级页面打不开。
 
 这一版补上的：面板条目编辑（`get_panel` / `edit_panel`）、`LAUNCH_APP:<包名>` 绑定、指针预设、侧边栏动画（`sidebar.animation` / `sidebar.durationMs`）、熄屏动画样式与时长、`honeycomb.animationSpeed`、`change_history` / `undo`、`panel_state`。
 

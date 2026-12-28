@@ -117,6 +117,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - No global switch: only seven per-module booleans (`edge.leftEnabled`, `edge.rightEnabled`, `floatBall.enabled`, `shake.enabled`, `backTap.enabled`, `faceDown.enabled`, `corner.enabled`).
 - Permissions can be opened (`open_permission_settings`) but not granted.
 - No generic way to verify an action's visible effect; `panel_state` only covers panels.
+- Deep links into app pages: `LAUNCH_APP:<package>` launches the package only — no `scheme://` / intent jump, so in-app screens (a scanner, a detail page) cannot be opened directly.
 
 Closed in this build: panel item editing (`get_panel` / `edit_panel`), `LAUNCH_APP:<package>` bindings, pointer presets, `sidebar.animation` / `sidebar.durationMs`, screen-off animation style/duration, `honeycomb.animationSpeed`, `change_history` / `undo`, `panel_state`.
 

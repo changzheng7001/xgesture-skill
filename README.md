@@ -63,6 +63,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - 没有全局总开关——476 项里只有 7 个模块级开关（edge 左右、floatBall、shake、backTap、faceDown、corner），关不掉"全部手势"。
 - 权限只能跳转不能代授——`open_permission_settings` 能打开 DND / USAGE / CAMERA / BRIGHTNESS 页，授予还得人点。
 - 动作的可见效果没法自动校验，`panel_state` 只给面板是否可见。
+- App 内部页面无法直达：`LAUNCH_APP:<包名>` 只能把 App 拉起来，没有 `scheme://` 深链或 intent 跳转，像学习通「扫一扫」这种二级页面进不去，得进 App 再点（App 里有的功能，MCP 还差这一块）。
 
 已经补上的（上一版列过、现在可以划掉了）：面板里增删与排序条目（`get_panel` / `edit_panel`，实测把 Clash Plus 加进 `quickLauncher:0`）、把"打开某 App"绑手势（`LAUNCH_APP:<包名>`）、指针预设（COMPACT / HIGH_CONTRAST / PRESENTATION）、侧边栏动画与时长（SPRING / SLIDE / INSTANT，80–800ms）、熄屏动画样式与时长、蜂窝动画速度、变更历史与撤销（`change_history` / `undo`）、读取当前面板（`panel_state` / `get_panel`）。
 

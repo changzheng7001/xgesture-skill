@@ -63,6 +63,7 @@ The new build (476 keys / 18 tools) closed most of the previous gaps. What is st
 - No global on/off — 476 keys hold only seven per-module switches (edge left/right, floatBall, shake, backTap, faceDown, corner); there is no "disable everything".
 - Permissions can be opened, not granted — `open_permission_settings` jumps to DND / USAGE / CAMERA / BRIGHTNESS, the tap is still manual.
 - An action's visible effect cannot be verified; `panel_state` only reports whether a panel is showing.
+- No deep links into app pages: `LAUNCH_APP:<package>` only launches the app; there is no `scheme://` or intent jump, so a second-level page such as 学习通's scanner has to be tapped inside the app (anything the app can do should be reachable from MCP — this part is still missing).
 
 Closed since the previous list: panel item editing and ordering (`get_panel` / `edit_panel` — Clash Plus was added to `quickLauncher:0`), binding "open app X" (`LAUNCH_APP:<package>`), pointer presets (COMPACT / HIGH_CONTRAST / PRESENTATION), sidebar animation and duration (SPRING / SLIDE / INSTANT, 80–800 ms), screen-off animation style and duration, honeycomb animation speed, change history and undo (`change_history` / `undo`), reading the current panel (`panel_state` / `get_panel`).
 
