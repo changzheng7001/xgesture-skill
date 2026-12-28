@@ -110,10 +110,11 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **`location` 元数据会截断或写错**。`edge.wave.*` 报「首页 › 波浪」，真实路径是「首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪」，App 自带搜索也一样错显。`location` 只当线索，菜单以 App 为准。
 - **`edit_panel` 能删掉它加不回来的项**。`remove` 对 `com.slideindex.app.mcp` 有效，但 `add` / `set` 同一包名会报 `Use a launchable app from xgesture_list_apps`——MCP 的白名单比 App 自己的选择器窄，删掉就回不来。
+- **capture 类动作只能调、不能绑**。`SCREENSHOT` 是 `kind: capture`、`canBind: false`，绑到边缘槽报 `Unsupported action for this slot`；更聪明的（区域/滚动/截完钉住）都没有。
 
 ## 8. 没覆盖到的（476 项这一版实测）
 
-- 截屏 / 长截屏动作：`SCREENSHOT`、`LONG_SCREENSHOT` 都是 `Unsupported action ID`。
+- 截屏只能调用不能绑：`SCREENSHOT` 的 `canBind=false`（capture 类），绑到边缘槽会报 “Unsupported action for this slot”；长截屏没有。
 - 刷新浮层：工具存在且返回 `applied:true`，但开关、提示样式仍要重开 App 才生效。
 - 没有全局开关：只有 7 个模块级布尔（`edge.leftEnabled`、`edge.rightEnabled`、`floatBall.enabled`、`shake.enabled`、`backTap.enabled`、`faceDown.enabled`、`corner.enabled`）。
 - 权限只能跳转（`open_permission_settings`），不能代授。

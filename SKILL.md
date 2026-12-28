@@ -110,10 +110,11 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **`location` metadata can be truncated or wrong.** `edge.wave.*` reports `首页 › 波浪`, while the real path is `首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪`; the app's own search shows the same wrong path. Use `location` as a hint and confirm the menu in the app.
 - **`edit_panel` can remove items it cannot add.** `remove` works on `com.slideindex.app.mcp`, but `add` / `set` with that package fail with `Use a launchable app from xgesture_list_apps` — the MCP allow-list is narrower than the app's own picker. Removing such an item is irreversible from MCP.
+- **Capture actions run but cannot bind.** `SCREENSHOT` reports `kind: capture` and `canBind: false`; binding it to an edge slot returns `Unsupported action for this slot`. Anything smarter (region / scrolling / pin-the-shot) is absent.
 
 ## 8. Not covered (gaps left in the 476-key build)
 
-- Screenshot / long-screenshot actions — `SCREENSHOT`, `LONG_SCREENSHOT` return `Unsupported action ID`.
+- Screenshots can be run but not bound: `SCREENSHOT` has `canBind=false` (capture kind) and fails with "Unsupported action for this slot"; there is no long screenshot.
 - Overlay refresh: the tool exists and reports `applied:true`, yet toggles and hint styles still need an app restart.
 - No global switch: only seven per-module booleans (`edge.leftEnabled`, `edge.rightEnabled`, `floatBall.enabled`, `shake.enabled`, `backTap.enabled`, `faceDown.enabled`, `corner.enabled`).
 - Permissions can be opened (`open_permission_settings`) but not granted.
