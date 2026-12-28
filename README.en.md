@@ -47,7 +47,7 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 | Vocabulary traps | 触钮 = edge, 闪念/收藏 = sidebar stash, 悬浮球 = floatBall | wrong mapping rewrites the wrong subsystem |
 | Pointer colour seemed ignored | `edgeVisualColorArgb` changed, nothing visible | the visible one is `fillColorArgb`, default 10 % alpha |
 | No hint colour key | 355 keys, none for the hint colour | hint colour follows the theme; only 4 styles selectable |
-| Not every toggle applies live | `edge` switched off but the edges still respond; `edge.*.defaultWidthDp` set to 0 changes nothing | `floatBall.enabled` **and** `corner.enabled` (the corner wheel) take effect immediately; `edge` / `shake` / `backTap` / `faceDown` need an app restart; `defaultWidthDp` is a default-width template, not the trigger zone; the MCP has no reload call |
+| Only the edge needs a restart | `edge.leftEnabled` / `edge.rightEnabled` switched off but the edges still respond; `edge.*.defaultWidthDp` set to 0 changes nothing | `floatBall`, `corner`, `shake`, `backTap`, `faceDown` all apply live; only the left/right `edge` needs an app restart; `defaultWidthDp` is a default-width template, not the trigger zone; the MCP has no reload call |
 
 **Bottom line**: the MCP surface does not cover the app. The goal should be that most of what you can do by hand is reachable through MCP — right now the gap is obvious.
 

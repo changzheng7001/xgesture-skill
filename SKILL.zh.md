@@ -104,7 +104,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **没有"打开应用"动作**。`LAUNCH_APP:com.foo` / `OPEN_APP:com.foo` 一律 `Unsupported action for <key>`。
 - **面板内容是私有数据**。圆环/蜂窝/快速启动器/侧边栏里放了哪些应用读不到，只有容量和行列（`quickLauncher.rows|columns`、`dragDropFlow.ring*Capacity`）。
 
-- **不是所有开关都即时生效**。`floatBall.enabled` 和 `corner.enabled`（边角轮盘）改完立刻生效；但 `edge.leftEnabled` / `edge.rightEnabled` / `shake` / `backTap` / `faceDown` 关掉后要等 App 重启才真停。`edge.*.defaultWidthDp` 是“默认宽度模板”不是运行时触发区（设 0 无效），MCP 也没有重载接口，这类改动只能在手动重开后验证。
+- **只有左右边缘（edge）需要重开 App**。`floatBall.enabled`、`corner.enabled`、`shake.enabled`、`backTap.enabled`、`faceDown.enabled` 改完都立刻生效；但 `edge.leftEnabled` / `edge.rightEnabled` 关掉后要等 App 重启才真停。`edge.*.defaultWidthDp` 是"默认宽度模板"不是运行时触发区（设 0 无效），MCP 也没有重载接口。
 
 ## 8. 没覆盖到的（476 项这一版实测）
 

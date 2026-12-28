@@ -104,7 +104,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **No app-launch action.** `LAUNCH_APP:com.foo` / `OPEN_APP:com.foo` are rejected with `Unsupported action for <key>`.
 - **Panel contents are private.** Which apps sit inside the ring / honeycomb / quick launcher / sidebar is not exposed — only counts and capacities (`quickLauncher.rows|columns`, `dragDropFlow.ring*Capacity`).
 
-- **Not every toggle applies live.** `floatBall.enabled` and `corner.enabled` (the corner wheel) take effect immediately, while `edge.leftEnabled` / `edge.rightEnabled` / `shake.enabled` / `backTap.enabled` / `faceDown.enabled` only really stop after an app restart. `edge.*.defaultWidthDp` is a default-width template, not the runtime trigger zone (0 does nothing), and the MCP has no reload call — verify such changes after a manual restart.
+- **Only the left/right edge needs a restart.** `floatBall.enabled`, `corner.enabled`, `shake.enabled`, `backTap.enabled` and `faceDown.enabled` all apply live, while `edge.leftEnabled` / `edge.rightEnabled` only really stop after an app restart. `edge.*.defaultWidthDp` is a default-width template, not the runtime trigger zone (0 does nothing), and the MCP has no reload call.
 
 ## 8. Not covered (gaps left in the 476-key build)
 
