@@ -52,7 +52,7 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 | `guide` returns nothing for vague words | query "颜色" gives count 0 | use an empty query to list groups, or the component name shown in the app |
 | Reported locations can be wrong | `edge.wave.*` reports `location: 首页 › 波浪`, and the app's own search shows the same truncated path | the real path is 首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪 — treat `location` as a hint, not ground truth |
 | `edit_panel` removes but cannot re-add | `remove` deleted `com.slideindex.app.mcp` from the panel, yet `add` / `set` on the same package fail with "Use a launchable app from `xgesture_list_apps`" | the app allows it by hand, the MCP allow-list is narrower — never test `remove` on such an item, it cannot be restored from MCP |
-| Screenshots cannot be bound | binding `SCREENSHOT` to an edge slot fails with "Unsupported action for this slot"; `action_guide` reports `canBind=false`, `kind=capture` | it can only be triggered by the MCP — and a smart screenshot that pins the result does not exist either |
+| Screenshots cannot be bound | binding `SCREENSHOT` to an edge slot fails with "Unsupported action for this slot"; `action_guide` reports `canBind=false`, `kind=capture` | it can only be triggered by the MCP — and a smart screenshot (pin the shot, region/scrolling capture, text pick-up) does not exist either |
 
 **Bottom line**: the MCP surface does not cover the app. The goal should be that most of what you can do by hand is reachable through MCP — right now the gap is obvious.
 

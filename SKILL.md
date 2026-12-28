@@ -110,7 +110,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **`location` metadata can be truncated or wrong.** `edge.wave.*` reports `首页 › 波浪`, while the real path is `首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪`; the app's own search shows the same wrong path. Use `location` as a hint and confirm the menu in the app.
 - **`edit_panel` can remove items it cannot add.** `remove` works on `com.slideindex.app.mcp`, but `add` / `set` with that package fail with `Use a launchable app from xgesture_list_apps` — the MCP allow-list is narrower than the app's own picker. Removing such an item is irreversible from MCP.
-- **Capture actions run but cannot bind.** `SCREENSHOT` reports `kind: capture` and `canBind: false`; binding it to an edge slot returns `Unsupported action for this slot`. Anything smarter (region / scrolling / pin-the-shot) is absent.
+- **Capture actions run but cannot bind.** `SCREENSHOT` reports `kind: capture` and `canBind: false`; binding it to an edge slot returns `Unsupported action for this slot`. Smart screenshots (pin the shot, region/scrolling capture, text pick-up) are absent.
 
 ## 8. Not covered (gaps left in the 476-key build)
 
