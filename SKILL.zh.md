@@ -110,7 +110,7 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **`location` 元数据会截断或写错**。`edge.wave.*` 报「首页 › 波浪」，真实路径是「首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪」，App 自带搜索也一样错显。`location` 只当线索，菜单以 App 为准。
 - **`edit_panel` 能删掉它加不回来的项**。`remove` 对 `com.slideindex.app.mcp` 有效，但 `add` / `set` 同一包名会报 `Use a launchable app from xgesture_list_apps`——MCP 的白名单比 App 自己的选择器窄，删掉就回不来。
-- **capture 类动作只能调、不能绑**。`SCREENSHOT` 是 `kind: capture`、`canBind: false`，绑到边缘槽报 `Unsupported action for this slot`；智能截图那一类（截完钉住、区域/滚动、取词）都没有。
+- **capture 类动作只能调、不能绑**。`SCREENSHOT` 是 `kind: capture`、`canBind: false`，绑到边缘槽报 `Unsupported action for this slot`；智能截图没有（核心就是截完能钉住），区域/滚动截取、取词也没有。
 
 ## 8. 没覆盖到的（476 项这一版实测）
 
