@@ -48,6 +48,8 @@ The server validates the `Host` header (DNS-rebinding protection): any non-loopb
 | Pointer colour seemed ignored | `edgeVisualColorArgb` changed, nothing visible | the visible one is `fillColorArgb`, default 10 % alpha |
 | No hint colour key | 355 keys, none for the hint colour | hint colour follows the theme; only 4 styles selectable |
 | Only the edge needs a restart | `edge.leftEnabled` / `edge.rightEnabled` switched off but the edges still respond; `edge.*.defaultWidthDp` set to 0 changes nothing | `floatBall`, `corner`, `shake`, `backTap`, `faceDown` all apply live; only the left/right `edge` needs an app restart; `defaultWidthDp` is a default-width template, not the trigger zone; the MCP has no reload call |
+| `configure` rejects a mismatched component name | `request` = "change the touch-button theme colour" → "目标不匹配：请求涉及 触钮，当前选择了 交互与外观"; naming the settings section instead is parsed as two targets | the component in `request` must match the key's owner exactly — simplest is to drop the component and just say "改主题配色" |
+| `guide` returns nothing for vague words | query "颜色" gives count 0 | use an empty query to list groups, or the component name shown in the app |
 
 **Bottom line**: the MCP surface does not cover the app. The goal should be that most of what you can do by hand is reachable through MCP — right now the gap is obvious.
 

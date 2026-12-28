@@ -48,6 +48,8 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 | 指针颜色以为改了没变 | `edgeVisualColorArgb` 改了没视觉变化 | 真正显形的是 `fillColorArgb`，默认 10% 透明度 |
 | 边缘提示找不到颜色项 | 355 项里没有 hint 的颜色键 | 提示色跟主题走，只有 4 种样式可选 |
 | 只有边缘（edge）要重开 App | 关了 `edge.leftEnabled` / `edge.rightEnabled` 边缘照样能滑；`edge.*.defaultWidthDp` 设 0 也没反应 | 实测 `floatBall`、`corner`、`shake`、`backTap`、`faceDown` 五个开关都即时生效，只有左右 `edge` 要重开 App 才停；`defaultWidthDp` 只是"默认宽度模板"不是运行时触发区；MCP 也没有重载接口 |
+| `configure` 的部件名对不上就报错 | `request` 写「把触钮主题配色改成鲜艳」→「目标不匹配：请求涉及 触钮，当前选择了 交互与外观」；改写「把交互与外观里的主题配色改成鲜艳」又判成两个目标 | 部件的 target 必须和 key 的归属完全一致，最省事是去掉部件名，只写「改主题配色」 |
+| `guide` 查泛词没结果 | 查「颜色」返回 count 0 | 用空查询看分组目录，或用 App 里的部件原名 |
 
 **总结**：MCP 对 App 的功能覆盖不够。目标应该是手动能实现的操作，绝大部分都能通过 MCP 完成，而现在差距明显。
 

@@ -106,6 +106,8 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **只有左右边缘（edge）需要重开 App**。`floatBall.enabled`、`corner.enabled`、`shake.enabled`、`backTap.enabled`、`faceDown.enabled` 改完都立刻生效；但 `edge.leftEnabled` / `edge.rightEnabled` 关掉后要等 App 重启才真停。`edge.*.defaultWidthDp` 是"默认宽度模板"不是运行时触发区（设 0 无效），MCP 也没有重载接口。
 
+- **`configure` 的部件名必须和 key 的归属完全一致**。`request` 写「把触钮主题配色改成鲜艳」+ `theme.palette` 会报「目标不匹配 …… 当前选择了「交互与外观」」，改写设置页名字又会被判成两个目标，最省事是去掉部件名，只写「改主题配色」。同理 `guide` 是按 App 的词条匹配，查「颜色」返回 0 条，空查询能列分组。
+
 ## 8. 没覆盖到的（476 项这一版实测）
 
 - 截屏 / 长截屏动作：`SCREENSHOT`、`LONG_SCREENSHOT` 都是 `Unsupported action ID`。
