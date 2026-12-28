@@ -104,6 +104,8 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 - **No app-launch action.** `LAUNCH_APP:com.foo` / `OPEN_APP:com.foo` are rejected with `Unsupported action for <key>`.
 - **Panel contents are private.** Which apps sit inside the ring / honeycomb / quick launcher / sidebar is not exposed — only counts and capacities (`quickLauncher.rows|columns`, `dragDropFlow.ring*Capacity`).
 
+- **Only the float ball honours its toggle live.** `floatBall.enabled` stops the ball immediately, but flipping `edge.leftEnabled` / `edge.rightEnabled` / `corner.enabled` off leaves the gesture live until the app restarts; `edge.*.defaultWidthDp` is a default-width template, not the runtime trigger zone (setting it to 0 does nothing). The MCP has no reload/restart call, so verify such changes after a manual restart only.
+
 ## 8. Not covered (gaps left in the 476-key build)
 
 - Screenshot / long-screenshot actions — `SCREENSHOT`, `LONG_SCREENSHOT` return `Unsupported action ID`.
