@@ -108,6 +108,8 @@ python3 scripts/xg_client.py run OPEN_STASH_PANEL
 
 - **`configure` needs the component name to match the key's owner, exactly.** `request: "把触钮主题配色改成鲜艳"` with `theme.palette` fails with `目标不匹配 … 当前选择了「交互与外观」`, and naming the settings section instead parses as two targets. Drop the component and say `改主题配色`. In the same vein, `guide` matches on app vocabulary: `颜色` returns nothing, an empty query lists the groups.
 
+- **`location` metadata can be truncated or wrong.** `edge.wave.*` reports `首页 › 波浪`, while the real path is `首页 › 快捷手势 › 手势动画 › 动画风格 › 波浪`; the app's own search shows the same wrong path. Use `location` as a hint and confirm the menu in the app.
+
 ## 8. Not covered (gaps left in the 476-key build)
 
 - Screenshot / long-screenshot actions — `SCREENSHOT`, `LONG_SCREENSHOT` return `Unsupported action ID`.
